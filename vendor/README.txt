@@ -1,0 +1,1 @@
+Place JSZip 3.10.1 minified build as jszip.min.js and PDF.js 3.11.174 minified build as pdf.min.js in this folder. The application expects these local vendor files. See README for note on PDF worker.\n
