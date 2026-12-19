@@ -66,3 +66,10 @@ For loose image imports and CBZ archives, PANEL sorts filenames naturally and ca
 
 ## Updating from 0.2
 This version intentionally retains the existing IndexedDB database name (`panel-reader-v02`) and schema. Updating the website files at the same GitHub Pages address should leave the comic library stored in that browser profile intact. Still export a full backup from Settings before updating as a precaution.
+
+
+## Version 0.4 fixes
+- Fixed a JavaScript declaration issue that could prevent navigation and imports from initializing on some browsers, especially the installed Android app.
+- Updated the service-worker cache version so installed PWAs fetch the corrected app files.
+- Refreshed the launcher icon with a full-bleed pink background and no black outer frame.
+- Preserved the existing IndexedDB database name (`panel-reader-v02`) so existing local libraries remain available in the same browser profile.

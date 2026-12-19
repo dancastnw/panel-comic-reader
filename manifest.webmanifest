@@ -1,23 +1,17 @@
 {
-  "name": "Panel \u2014 Comic Reader",
+  "id": "./",
+  "name": "Panel — Comic Reader",
   "short_name": "Panel",
   "description": "A local-first comic reader for WebP, CBZ and PDF.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#11131b",
-  "theme_color": "#171923",
+  "background_color": "#c477c2",
+  "theme_color": "#c477c2",
   "icons": [
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

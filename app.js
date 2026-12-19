@@ -1,5 +1,7 @@
 (()=>{"use strict";
-const DB="panel-reader-v02",VER=1; // Keep the existing database name so the current library remains available.let db,view="library",theme=localStorage.getItem("panel-theme")||"dark",selected=null,activeReader=null;
+const DB="panel-reader-v02",VER=1;
+// Keep the existing database name so the current library remains available.
+let db,view="library",theme=localStorage.getItem("panel-theme")||"dark",selected=null,activeReader=null;
 const $=s=>document.querySelector(s),content=$("#content"),fileInput=$("#fileInput");
 const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
