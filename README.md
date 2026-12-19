@@ -1,4 +1,4 @@
-# PANEL — Comic Reader 0.2
+# PANEL — Comic Reader 0.3
 
 A responsive, local-first Progressive Web App (PWA) for WebP/JPG/PNG image sequences, CBZ archives, and PDF comics.
 
@@ -21,12 +21,13 @@ If you have a computer, you can test without publishing:
 3. Find the computer's local IP address.
 4. On Android Chrome, visit `http://COMPUTER-IP:8000`. Some PWA install features require HTTPS; this is mainly for testing.
 
-## Features in 0.2
+## Features in 0.3
 - Responsive phone/tablet/desktop layout
 - Light and dark themes
 - Local IndexedDB storage
 - WebP/JPG/PNG/AVIF image-sequence import
-- CBZ archive import
+- CBZ archive import using a locally bundled JSZip library (no CDN required for CBZ)
+- Natural numeric sorting for image sequences and CBZ page filenames (001, 002, 010)
 - PDF import (pages rasterized to WebP for unified reader experience)
 - Vertical-scroll and page-by-page modes
 - Touch scrolling, keyboard page navigation
@@ -38,7 +39,7 @@ If you have a computer, you can test without publishing:
 - PWA manifest and service worker shell caching
 
 ## Dependencies and connectivity
-The app first looks for local JSZip/PDF.js files under `vendor/`, then falls back to cdnjs if those files are absent. The PDF.js worker is currently loaded from cdnjs. Therefore CBZ/PDF import requires internet access unless you add the vendor libraries and worker yourself. A future hardening pass should bundle and verify all dependencies for fully offline imports.
+CBZ support uses the bundled `vendor/jszip.min.js` library and works without a third-party CDN. PDF import still loads PDF.js and its worker from cdnjs, so PDF importing requires an internet connection. The reader itself and CBZ importing can work without that PDF dependency, subject to the browser having loaded the app files and the device retaining its local storage.
 
 ## Data safety
 Comics are stored in the browser's IndexedDB on that device and origin. Browser storage can be cleared by the user or reclaimed by the browser in some circumstances. Use **Settings → Export full backup** regularly. The backup includes comic page data and can be large. Do not clear browser data before exporting a backup.
@@ -56,5 +57,12 @@ Comics are stored in the browser's IndexedDB on that device and origin. Browser 
 - `app.js` — IndexedDB, import, library, reader, bookmarks and backup/restore
 - `manifest.webmanifest` — PWA metadata
 - `sw.js` — app shell cache
-- `vendor/` — JSZip and PDF.js browser libraries
+- `vendor/` — bundled JSZip browser library
 - `icons/` — app icons
+
+
+## Page ordering
+For loose image imports and CBZ archives, PANEL sorts filenames naturally and case-insensitively. Use zero-padded names such as `001.webp`, `002.webp`, `010.webp`. If page filenames do not contain sequence numbers or another sortable order, the app cannot reliably infer the intended story order; rename them or arrange them in a CBZ archive first.
+
+## Updating from 0.2
+This version intentionally retains the existing IndexedDB database name (`panel-reader-v02`) and schema. Updating the website files at the same GitHub Pages address should leave the comic library stored in that browser profile intact. Still export a full backup from Settings before updating as a precaution.
